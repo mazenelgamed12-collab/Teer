@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101a2c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سباق الكورنيش">
+<title>سباق الكورنيش 3D — الإصدار 7.4</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css?v=7.4">
+</head>
+<body>
+<div id="hud" dir="ltr" hidden>
+  <div id="info"><b id="pos"></b><span id="lap"></span><span id="time"></span><span id="best"></span><span id="ver">v7</span><span id="car2"></span><span id="brakes"></span></div>
+  <canvas id="map" width="160" height="160"></canvas>
+  <div id="dash"><b id="speed">0</b> km/h <em id="gear">1</em><i><s id="rpm"></s></i><i><s id="nos"></s></i></div>
+  <div id="tools"><button id="rep">ريبلاي</button><button id="telb">تليمتري</button><button id="pauseBtn">إيقاف مؤقت</button></div><canvas id="tel" width="200" height="60" hidden></canvas>
+  <div id="count"></div>
+</div>
+<div id="pauseOverlay" hidden><section><h2>اللعبة متوقفة مؤقتًا</h2><p>السباق متوقف والوقت محفوظ.</p><button id="resumeBtn">استكمال السباق</button></section></div>
+<div id="touch" dir="ltr" hidden>
+  <div id="pad">◀ اسحب ▶</div>
+  <div><button data-k="ShiftLeft">نيترو</button><button data-k="Space">دريفت</button><button data-k="ArrowDown">فرامل</button><button data-k="ArrowUp">بنزين</button></div>
+  <button id="cam" data-k="KeyC">كاميرا</button><button id="touchPause">إيقاف مؤقت</button>
+</div>
+<div id="menu">
+  <h1>سباق الكورنيش</h1><b>الإصدار 7.4 — Collision & Racing AI</b>
+  <p id="msg">3 لفات ضد 3 منافسين</p>
+  <label>لون عربيتك <input type="color" id="color" value="#d8142c"></label>
+  <label>الجو <select id="weather"><option value="sunset">غروب</option><option value="night">ليل</option><option value="rain">مطر</option></select></label>
+  <label>العربية <select id="car"><option value="0">GT Coupe — دفع خلفي</option><option value="1">Hypercar — دفع كلي</option><option value="2">Drift Coupe — دفع خلفي</option><option value="3">GT3 Racer — دفع خلفي</option></select></label>
+  <label>الفتيس <select id="box"><option value="0">أوتوماتيك</option><option value="1">مانيوال (Q / E بالكيبورد)</option></select></label>
+  <label>الطلاء <select id="finish"><option value="0">ميتاليك</option><option value="1">مطفي</option><option value="2">كروم</option></select></label>
+  <label>الجرافيك <select id="q"><option value="0">Ultra</option><option value="1">High</option><option value="2">Medium</option><option value="3">Low</option></select></label>
+  <label>النمط <select id="mode"><option value="race">سباق</option><option value="time">تايم أتاك</option><option value="free">تجول حر</option></select></label>
+  <label>حساسية اللمس <input type="range" id="sens" min="0.5" max="1.5" step="0.1" value="1"></label>
+  <label>مساعد القيادة <select id="assist"><option value="1">شغال (أسهل)</option><option value="0">مقفول (محاكاة)</option></select></label>
+  <label>نظام ABS <select id="abs"><option value="1" selected>مفعل</option><option value="0">مغلق</option></select></label>
+  <label class="range-label">توزيع الفرامل الأمامي <output id="biasValue">62%</output><input type="range" id="bias" min="0.50" max="0.75" step="0.01" value="0.62"></label>
+  <label>المنافسين <select id="level"><option value="0.85">سهل</option><option value="1" selected>متوسط</option><option value="1.1">صعب</option></select></label>
+  <button id="start">ابدأ السباق</button>
+  <button id="install">ثبّت اللعبة على الموبايل</button>
+  <small>الأسهم أو WASD للسواقة، Space دريفت، Shift نيترو، C كاميرا، Esc للقائمة<br>أربع هياكل سيارات إجرائية مختلفة، مع إعدادات محاكاة مستقلة لكل سيارة</small>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="./game.js?v=7.4"></script>
+</body>
+</html>
